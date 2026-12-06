@@ -1,12 +1,12 @@
 # Experimental-verification-of-various-Fiber-losses--Propagation-Loss-Bend-Loss
 # Propagation and Bending Losses in Plastic Fiber
 
-## AIM
+# AIM
 To measure propagation loss & bending losses for two different wavelengths in plastic Fiber provided with the kit.
 
 ---
 
-## EQUIPMENTS REQUIRED
+# EQUIPMENTS REQUIRED
 - Link-B Kit with power supply  
 - Patch chords  
 - 20MHz Dual Channel Oscilloscope  
@@ -15,7 +15,7 @@ To measure propagation loss & bending losses for two different wavelengths in pl
 
 ---
 
-## THEORY
+# THEORY
 Optical Fibers are available in different varieties of materials. These materials are usually selected by taking into account their absorption characteristics for different wavelengths of light.  
 
 Since the signal in Optical Fiber is transmitted in the form of light (different in nature from electrons), one has to consider the interaction of matter with radiation to study the losses in fiber.  
@@ -32,7 +32,7 @@ Since the signal in Optical Fiber is transmitted in the form of light (different
 
 ---
 
-## PROCEDURE
+# PROCEDURE
 
 1. Connect the power supply with proper polarity to the kit link-B and switch it on.  
 2. Keep all Switch Faults in **OFF** position.  
@@ -82,7 +82,7 @@ This \(a\) is for **950nm wavelength**.
 
 ---
 
-## MEASUREMENT OF BENDING LOSSES
+# MEASUREMENT OF BENDING LOSSES
 1. Remove fiber from SFH450V (950nm) & SFH350V.  
 2. Insert 1m fiber between **SFH756V (660nm)** & **SFH350V**.  
 3. Bend fiber in a loop and measure amplitude of received signal.  
@@ -92,19 +92,143 @@ This \(a\) is for **950nm wavelength**.
 
 ---
 
-## TABULATION
+# Change these values whenever you want
+frequency = 1000
 
-### Propagation Loss
-| Fiber Length | Input Amplitude (V) | Output Amplitude (V) |
-|--------------|----------------------|-----------------------|
-|              |                      |                       |
+# Propagation loss values
+length = [1, 2, 3, 4]
+input_amp = [5.0, 5.0, 5.0, 5.0]
+output_amp = [4.5, 4.2, 3.9, 3.6]
 
-### Bending Loss
-| Bending Diameter | Input Amplitude (V) | Output Amplitude (V) |
-|------------------|----------------------|-----------------------|
-|                  |                      |                       |
+# Bending loss values
+diameter = [30, 25, 20, 15]
+bend_input = [5.0, 5.0, 5.0, 5.0]
+bend_output = [4.8, 4.5, 4.0, 3.2]
 
----
+# Calculate propagation loss
+prop_loss = [
+    20 * np.log10(i / o)
+    for i, o in zip(input_amp, output_amp)
+]
+
+# Calculate bending loss
+bend_loss = [
+    20 * np.log10(i / o)
+    for i, o in zip(bend_input, bend_output)
+]
+
+# Display propagation table
+print("PROPAGATION LOSS")
+display(pd.DataFrame({
+    "Length (m)": length,
+    "Input (V)": input_amp,
+    "Output (V)": output_amp,
+    "Loss (dB)": np.round(prop_loss, 2)
+}))
+
+# Display bending table
+print("BENDING LOSS")
+display(pd.DataFrame({
+    "Diameter (mm)": diameter,
+    "Input (V)": bend_input,
+    "Output (V)": bend_output,
+    "Loss (dB)": np.round(bend_loss, 2)
+}))
+
+# PROGRAM
+```
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Change these values whenever you want
+frequency = 1000
+
+# Propagation loss values
+length = [1, 2, 3, 4]
+input_amp = [5.0, 5.0, 5.0, 5.0]
+output_amp = [4.5, 4.2, 3.9, 3.6]
+
+# Bending loss values
+diameter = [30, 25, 20, 15]
+bend_input = [5.0, 5.0, 5.0, 5.0]
+bend_output = [4.8, 4.5, 4.0, 3.2]
+
+# Calculate propagation loss
+prop_loss = [
+    20 * np.log10(i / o)
+    for i, o in zip(input_amp, output_amp)
+]
+
+# Calculate bending loss
+bend_loss = [
+    20 * np.log10(i / o)
+    for i, o in zip(bend_input, bend_output)
+]
+
+# Display propagation table
+print("PROPAGATION LOSS")
+display(pd.DataFrame({
+    "Length (m)": length,
+    "Input (V)": input_amp,
+    "Output (V)": output_amp,
+    "Loss (dB)": np.round(prop_loss, 2)
+}))
+
+# Display bending table
+print("BENDING LOSS")
+display(pd.DataFrame({
+    "Diameter (mm)": diameter,
+    "Input (V)": bend_input,
+    "Output (V)": bend_output,
+    "Loss (dB)": np.round(bend_loss, 2)
+}))
+
+# Generate graphs
+t = np.linspace(0, 4 / frequency, 1000)
+
+plt.figure(figsize=(10, 5))
+for i in range(4):
+    plt.plot(t, input_amp[i] * np.sin(2*np.pi*frequency*t),
+             label=f"Input {length[i]} m")
+    plt.plot(t, output_amp[i] * np.sin(2*np.pi*frequency*t),
+             "--", label=f"Output {length[i]} m")
+
+plt.title("Propagation Loss")
+plt.xlabel("Time (s)")
+plt.ylabel("Voltage (V)")
+plt.grid(True)
+plt.legend(ncol=2)
+plt.show()
+
+plt.figure(figsize=(10, 5))
+for i in range(4):
+    plt.plot(t, bend_input[i] * np.sin(2*np.pi*frequency*t),
+             label=f"Input {diameter[i]} mm")
+    plt.plot(t, bend_output[i] * np.sin(2*np.pi*frequency*t),
+             "--", label=f"Output {diameter[i]} mm")
+
+plt.title("Bending Loss")
+plt.xlabel("Time (s)")
+plt.ylabel("Voltage (V)")
+plt.grid(True)
+plt.legend(ncol=2)
+plt.show()
+```
+# TABULATION
+
+# Propagation Loss
+<img width="1600" height="1435" alt="image" src="https://github.com/user-attachments/assets/caa3457e-e758-40e9-b167-f3c07de21f38" />
+
+# Bending Loss
+<img width="1600" height="1059" alt="image" src="https://github.com/user-attachments/assets/3a8fda89-13b9-4290-9d61-e042a6284474" />
+
+# GRAPH
+# Propagation Loss
+<img width="917" height="467" alt="image" src="https://github.com/user-attachments/assets/8309fc95-6bd8-42a4-a181-8aaa855c0664" />
+
+# Bending Loss
+<img width="911" height="476" alt="image" src="https://github.com/user-attachments/assets/f3150f97-6516-45fe-a9c2-4d78ad65045b" />
 
 ## RESULT
 - Propagation loss and bending losses for **660nm** and **950nm** wavelengths were measured.  
